@@ -7,6 +7,7 @@ package forme;
 import controller.Controller;
 import java.awt.Frame;
 import java.util.List;
+import java.util.Random;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 import model.Autor;
@@ -14,7 +15,7 @@ import model.Knjiga;
 import model.Zanr;
 
 /**
- *
+ * 
  * @author Pc
  */
 public class FormatKnjiga extends javax.swing.JDialog {
@@ -209,7 +210,10 @@ public class FormatKnjiga extends javax.swing.JDialog {
        Zanr zanr= (Zanr) jComboBoxZanr.getSelectedItem();
        Autor odabraniAutor= (Autor) jComboBoxAutori.getSelectedItem();
        
-       Knjiga novaKnjiga= new Knjiga(naziv, odabraniAutor, isbn, godIzdanja, zanr);
+        Random rand= new Random();
+        int id=101+ rand.nextInt(Integer.MAX_VALUE-100);
+        
+       Knjiga novaKnjiga= new Knjiga(id,naziv, odabraniAutor, isbn, godIzdanja, zanr);
        
        kontroler.dodajKnjigu(novaKnjiga);
        gf.osveziTabelu();
@@ -236,6 +240,8 @@ public class FormatKnjiga extends javax.swing.JDialog {
         knjigazaizmenu.setNaslov(naziv);
         knjigazaizmenu.setGodinaIzdanja(godIzdanja);
         knjigazaizmenu.setZanr(zanr);
+        
+        kontroler.azurirajKnjigu(knjigazaizmenu);
         
         gf.osveziTabelu();
         JOptionPane.showMessageDialog(this, "Knjiga je uspesno izmenjena", "Uspesno", JOptionPane.INFORMATION_MESSAGE);
@@ -265,7 +271,7 @@ public class FormatKnjiga extends javax.swing.JDialog {
 
     private void popuniComboBoxAutorima() {
         jComboBoxAutori.removeAllItems();
-       List<Autor> autori=kontroler.getListaAutora();
+       List<Autor> autori=kontroler.ucitajListuAutoraIzBaze();
        
         for (Autor autor : autori) {
             jComboBoxAutori.addItem(autor);

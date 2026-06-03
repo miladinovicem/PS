@@ -21,7 +21,8 @@ public class GlavnaForma extends javax.swing.JFrame {
     public GlavnaForma() {
         initComponents();
         kontroler=Controller.getInstancce();
-        ModelTabeleKnjige modelTabele= new ModelTabeleKnjige(kontroler.getListaKnjiga());
+        //ModelTabeleKnjige modelTabele= new ModelTabeleKnjige(kontroler.getListaKnjiga());
+        ModelTabeleKnjige modelTabele= new ModelTabeleKnjige(kontroler.ucitajListuKnjigaBaze());
         jTableKnjige.setModel(modelTabele);
         
     }
@@ -167,13 +168,13 @@ public class GlavnaForma extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(40, Short.MAX_VALUE)
+                .addContainerGap(16, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabelNaziv)
                     .addComponent(jTextFieldNaziv, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jComboBoxZanr, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel1))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(30, 30, 30)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabelAutor)
                     .addComponent(jTextFieldAutor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -216,8 +217,10 @@ public class GlavnaForma extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Morate selektovati knjigu koju zelite obrisati!", "Upozorenje!", JOptionPane.WARNING_MESSAGE);
         }
         else{
+            ModelTabeleKnjige mtk=(ModelTabeleKnjige) jTableKnjige.getModel();
+            int id=mtk.getListaKnjiga().get(selektovaniRed).getId();
             Controller kontroler= Controller.getInstancce();
-            kontroler.obrisiKnjigu(selektovaniRed);
+            kontroler.obrisiKnjigu(id);
            
             osveziTabelu();
         }
@@ -235,7 +238,7 @@ public class GlavnaForma extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Morate selektovati knjigu koju zelite da izmenite", "Upozorenje!", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        Knjiga selektovanaKnjiga= kontroler.getListaKnjiga().get(selektovaniRed);
+        Knjiga selektovanaKnjiga= (Knjiga) kontroler.ucitajListuKnjigaBaze().get(selektovaniRed);
         FormatKnjiga fk= new FormatKnjiga(this, true, selektovanaKnjiga);
         fk.setVisible(true);
     }//GEN-LAST:event_jButtonIzmeniActionPerformed
@@ -295,7 +298,9 @@ public class GlavnaForma extends javax.swing.JFrame {
     // End of variables declaration//GEN-END:variables
 
     void osveziTabelu() {
-        ModelTabeleKnjige modelTabele= (ModelTabeleKnjige) jTableKnjige.getModel();
-        modelTabele.osveziPodatke();
+        ModelTabeleKnjige modelTabele=new ModelTabeleKnjige(kontroler.ucitajListuKnjigaBaze());
+        jTableKnjige.setModel(modelTabele);
+        //ModelTabeleKnjige modelTabele= (ModelTabeleKnjige) jTableKnjige.getModel();
+        //modelTabele.osveziPodatke();
     }
 }

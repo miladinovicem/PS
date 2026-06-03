@@ -4,6 +4,7 @@
  */
 package controller;
 
+import baza.DBBroker;
 import java.util.ArrayList;
 import java.util.List;
 import model.Autor;
@@ -15,7 +16,7 @@ import model.Zanr;
 
 
 public class Controller {
-    
+    private DBBroker dbb;
     private List<Knjiga> listaKnjiga =new ArrayList<>();
     private List<Autor> listaAutora= new ArrayList<>();
     
@@ -28,7 +29,8 @@ public class Controller {
     }
 
     private Controller() {
-        Autor autor1= new Autor("Ivo", "Andric", 1892, "Biografija Ive blabla");
+        dbb=new DBBroker();
+        /*Autor autor1= new Autor("Ivo", "Andric", 1892, "Biografija Ive blabla");
         Autor autor2= new Autor("Danilo", "Kis", 1935, "Biografija Danila blabla");
         Autor autor3= new Autor("Mesa", "Selimovic", 1910, "Biografija Mese blabla");
         
@@ -43,7 +45,7 @@ public class Controller {
         
         listaAutora.add(autor1);
         listaAutora.add(autor2);
-        listaAutora.add(autor3);
+        listaAutora.add(autor3);*/
         
     }
 
@@ -63,13 +65,29 @@ public class Controller {
         this.listaAutora = listaAutora;
     }
 
-    public void obrisiKnjigu(int selektovaniRed) {
-        listaKnjiga.remove(selektovaniRed);
+    public void obrisiKnjigu(int id) {
+        
+        dbb.obrisiKnjigu(id);
+        //listaKnjiga.remove(selektovaniRed);
     }
 
     public void dodajKnjigu(Knjiga novaKnjiga) {
-        listaKnjiga.add(novaKnjiga);
+        dbb.dodajKnjigu(novaKnjiga);
+       // listaKnjiga.add(novaKnjiga);
     }
-    
+
+    public List<Knjiga> ucitajListuKnjigaBaze() {
+       return dbb.ucitajListuKnjigaBaze();
+    }
+
+    public List<Autor> ucitajListuAutoraIzBaze() {
+        return dbb.ucitajListuAutoraIzBaze();
+    }
+
+    public void azurirajKnjigu(Knjiga knjigazaizmenu) {
+        dbb.azurirajKnjigu(knjigazaizmenu);
+    }
+
+   
     
 }
